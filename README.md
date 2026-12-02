@@ -17,6 +17,18 @@ the same ground truth, is here.
 
 Read the write-up: **[kiteml.com/blog/robot-eval-bench](https://kiteml.com/blog/robot-eval-bench)** · Built by [Kite](https://kiteml.com).
 
+## Two benchmarks in this repo
+
+- The judge benchmark, described on this page (`data/`, `src/`, `charts/`): can an AI model tell whether a
+  robot did the task?
+- [Fair Robot Benchmark](fair-robot-benchmark/) (`fair-robot-benchmark/`): scores robot policies in twins of
+  real work cells, after checking each twin against the real robot, with intervals, tiers and a steering tool
+  that says what to measure next. Its [README](fair-robot-benchmark/README.md) covers status, testing and next
+  steps.
+
+They fit together. The policy benchmark needs a tested judge for real-robot video, and the real failures it
+collects can become a harder round of the judge benchmark.
+
 ## Results
 
 Accuracy is the fraction of episodes the judge labeled correctly (abstentions
@@ -96,6 +108,7 @@ src/
   evaluate.py         scoring, and the entry point for adding a new model
   charts.py           regenerates the figures from data/results.json
 charts/               the generated figures
+fair-robot-benchmark/ the policy benchmark: its own package, tests, docs and README
 ```
 
 ## Reproduce it
