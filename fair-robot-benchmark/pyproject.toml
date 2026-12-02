@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fair-robot-benchmark"
+dynamic = ["version"]  # from src/fair_robot_benchmark/__init__.py
+description = "Trust gate, scoring and board for a robot policy benchmark that checks its simulator against real robots."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+frb = "fair_robot_benchmark.cli:main"
+
+[tool.hatch.version]
+path = "src/fair_robot_benchmark/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fair_robot_benchmark"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
